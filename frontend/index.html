@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Serverless Text Analyzer</title>
+<h1>Serverless Text Analyzer</h1><p>CloudFront-hosted frontend. Bring your own Cognito token and API key for this sandbox; never commit them to source.</p>
+<form id="f">
+<label>API endpoint <input id="url" type="url" placeholder="https://...execute-api.../Prod/analyze" required></label>
+<label>Cognito bearer token <input id="token" type="password" autocomplete="off" required></label>
+<label>API key <input id="key" type="password" autocomplete="off" required></label>
+<label>Text <textarea id="text" required maxlength="10000"></textarea></label>
+<button type="submit">Analyze with Lambda</button></form><pre id="out" role="status"></pre>
+<script>
+document.querySelector('#f').addEventListener('submit',async e=>{
+e.preventDefault();const out=document.querySelector('#out');out.textContent='Sending request...';
+try{let r=await fetch(document.querySelector('#url').value,{method:'POST',headers:{'Authorization':'Bearer '+document.querySelector('#token').value,'x-api-key':document.querySelector('#key').value,'Content-Type':'application/json'},body:JSON.stringify({text:document.querySelector('#text').value})});
+let body=await r.json();out.textContent=JSON.stringify({status:r.status,result:body},null,2);}
+catch(err){out.textContent='Request failed: '+err.message;}
+});
+</script></html>
