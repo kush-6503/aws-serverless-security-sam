@@ -1,5 +1,7 @@
 # AWS Serverless Security Architecture (SAM)
 
+**Stack:** AWS SAM · CloudFront · S3 · API Gateway · Cognito · Lambda · CloudWatch · SNS
+
 Infrastructure as code for an authenticated serverless API: CloudFront with Origin Access Control, private S3, API Gateway with Cognito, Lambda, CloudWatch alarm and dashboard, and SNS alerts (12 declared resources in `template.yaml`).
 
 ```mermaid
